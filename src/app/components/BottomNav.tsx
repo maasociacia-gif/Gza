@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Shield, MessageCircle, Settings } from 'lucide-react';
+import { Home, Shield, MessageCircle, Settings, MapPin } from 'lucide-react';
 
 interface BottomNavProps {
   activeTab: string;
@@ -15,6 +15,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { id: 'home', label: 'Home', labelGeo: 'მთავარი', icon: <Home size={24} /> },
+  { id: 'services', label: 'Map', labelGeo: 'რუკა', icon: <MapPin size={24} /> },
   { id: 'vault', label: 'Vault', labelGeo: 'სეიფი', icon: <Shield size={24} /> },
   { id: 'chat', label: 'Chat', labelGeo: 'ჩათი', icon: <MessageCircle size={24} /> },
   { id: 'settings', label: 'Settings', labelGeo: 'პარამეტრები', icon: <Settings size={24} /> }

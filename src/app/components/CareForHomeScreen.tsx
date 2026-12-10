@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ArrowLeft, Heart, Sparkles, Gift, Plus, X, Calendar, DollarSign, Package, Car, Truck, MessageSquare, Bike, Plane, Shield, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SendMoneyModal } from './SendMoneyModal';
+import { QuickActions } from './QuickActions';
 
 interface CareForHomeScreenProps {
   onBack: () => void;
+  onMapClick?: () => void;
 }
 
 interface CalendarEvent {
@@ -24,7 +26,7 @@ interface ServiceCard {
   color: string;
 }
 
-export function CareForHomeScreen({ onBack }: CareForHomeScreenProps) {
+export function CareForHomeScreen({ onBack, onMapClick }: CareForHomeScreenProps) {
   const [selectedDate, setSelectedDate] = useState(15);
   const [showAddEventForm, setShowAddEventForm] = useState(false);
   const [eventNameGeo, setEventNameGeo] = useState('');
@@ -170,7 +172,14 @@ export function CareForHomeScreen({ onBack }: CareForHomeScreenProps) {
       </div>
 
       {/* Main Content - Scrollable */}
-      <div className="flex-1 overflow-y-auto pb-28 pt-6">
+      <div className="flex-1 overflow-y-auto pb-28">
+        <div className="px-5 pt-6">
+          <QuickActions
+            onSendMoneyClick={() => setIsSendMoneyOpen(true)}
+            onEmergencyClick={onMapClick}
+          />
+        </div>
+
         {/* Family Calendar Widget - PROMINENT */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

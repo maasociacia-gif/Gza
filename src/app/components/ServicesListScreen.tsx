@@ -78,7 +78,7 @@ export function ServicesListScreen({ onBack, onSelectService }: ServicesListScre
       <SendMoneyModal
         isOpen={isSendMoneyOpen}
         onClose={() => setIsSendMoneyOpen(false)}
-        onSelectService={onSelectService}
+        onSelectService={(service) => onSelectService?.(service.id)}
       />
     </div>
   );

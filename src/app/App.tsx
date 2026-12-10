@@ -152,7 +152,10 @@ export default function App() {
                 </div>
               </>
             ) : activeTab === 'careforhome' ? (
-              <CareForHomeScreen onBack={goBack} />
+              <CareForHomeScreen
+                onBack={goBack}
+                onMapClick={() => navigateTo('services')}
+              />
             ) : activeTab === 'consularlegal' ? (
               <ConsularLegalScreen onBack={goBack} />
             ) : null}
